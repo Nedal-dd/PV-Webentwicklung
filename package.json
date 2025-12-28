@@ -1,0 +1,25 @@
+{
+  "name": "untitled2",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "clean": "rm -rf public/app.js public/styles.css node_modules",
+    "lint": "semistandard \"src/**/*.js\" \"server/**/*.js\" \"*.mjs\"",
+    "build:css": "mkdir -p public && lessc --clean-css src/styles/main.less public/styles.css",
+    "build:js": "mkdir -p public && esbuild src/main.js  --outfile=public/app.js",
+    "build:js:min": "mkdir -p public && esbuild src/main.js --bundle --outfile=public/app.js && terser public/app.js -o public/app.js",
+    "debug": "npm run lint && npm run build:css && npm run build:js",
+    "build": "npm run lint && npm run build:css && npm run build:js:min",
+    "start": "node server.mjs 8080"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "less": "^4.2.0",
+    "less-plugin-clean-css": "^1.5.1",
+    "semistandard": "^17.0.0",
+    "terser": "^5.31.0"
+  }
+}
